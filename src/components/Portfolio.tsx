@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { Component, useEffect, useState, type ReactNode } from "react";
 import { GitHubPulse } from "./GitHubPulse";
 import { HeroWordmark } from "./hero/HeroWordmark";
 import { sfx } from "./tetris/audio";
@@ -370,6 +370,20 @@ function playUi() {
   sfx.ui();
 }
 
+class SceneErrorBoundary extends Component<
+  { children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    if (this.state.failed) return null;
+    return this.props.children;
+  }
+}
+
 function TechMarquee() {
   const loop = [...TECH_LOGOS, ...TECH_LOGOS];
   return (
@@ -482,7 +496,9 @@ export function Portfolio() {
         >
           <HeroWordmark />
         </div>
-        <HeroScene onReady={() => setHeroReady(true)} />
+        <SceneErrorBoundary>
+          <HeroScene onReady={() => setHeroReady(true)} />
+        </SceneErrorBoundary>
         <div className="hero-content">
           <span className="pixel-label">
             PLAYER 1 &gt; SYSTRIS : TETRIS WITH SYSTEMS
@@ -524,7 +540,9 @@ export function Portfolio() {
             intel about me this page won&apos;t show you otherwise.
           </p>
         </div>
-        <GamePanel />
+        <SceneErrorBoundary>
+          <GamePanel />
+        </SceneErrorBoundary>
       </div>
 
       <section className="work-section" id="work">

@@ -99,16 +99,16 @@ export function HeroScene({ onReady }: { onReady?: () => void }) {
     try {
       renderer = new THREE.WebGLRenderer({
         canvas,
-        antialias: true,
+        antialias: window.devicePixelRatio < 1.5,
         alpha: true,
-        powerPreference: "high-performance",
+        powerPreference: "default",
         failIfMajorPerformanceCaveat: false,
       });
     } catch {
       return;
     }
     renderer.setClearColor(0x000000, 0);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     const scene = new THREE.Scene();

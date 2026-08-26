@@ -427,7 +427,9 @@ export function GamePanel() {
             className={`board-live${showPreview ? " is-dimmed" : ""}`}
             aria-hidden={showPreview}
           >
-            <BoardScene game={game} onEvents={handleEvents} />
+            {!showPreview && (
+              <BoardScene game={game} onEvents={handleEvents} />
+            )}
           </div>
           {showPreview && <GameplayPreview />}
           {flashKey > 0 && <div className="board-flash" key={flashKey} />}
